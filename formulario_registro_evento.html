@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Asistentes al Evento</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+    
+</head>
+<body>
+    <div class="container mt-5 mb-5">
+        <h1 class="text-center mb-4">Registro de Asistentes al Evento</h1>
+        
+        <!-- Formulario con método POST -->
+        <form action="procesar_evento.php" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+            
+            <!-- Sección 1: Información Personal -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3>Información Personal</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Nombre completo -->
+                    <div class="form-group mb-3">
+                        <label for="nombre_completo" class="form-label">Nombre completo</label>
+                        <input type="text" class="form-control" id="nombre_completo" name="nombre_completo" required>
+                        <div class="invalid-feedback">
+                            Por favor, ingrese su nombre completo.
+                        </div>
+                    </div>
+
+                    <!-- Correo electrónico -->
+                    <div class="form-group mb-3">
+                        <label for="correo" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="correo" name="correo" required>
+                        <div class="invalid-feedback">
+                            Por favor, ingrese un correo electrónico válido.
+                        </div>
+                    </div>
+
+                    <!-- Número de teléfono -->
+                    <div class="form-group mb-3">
+                        <label for="telefono" class="form-label">Número de teléfono</label>
+                        <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                        <div class="invalid-feedback">
+                            Por favor, ingrese su número de teléfono.
+                        </div>
+                    </div>
+
+                    <!-- Fecha de nacimiento -->
+                    <div class="form-group mb-3">
+                        <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento</label>
+                        <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                        <div class="invalid-feedback">
+                            Por favor, seleccione su fecha de nacimiento.
+                        </div>
+                    </div>
+
+                    <!-- Género -->
+                    <div class="form-group mb-3">
+                        <label class="form-label">Género</label>
+                        <div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="genero" id="masculino" value="Masculino" required>
+                                <label class="form-check-label" for="masculino">
+                                    Masculino
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="genero" id="femenino" value="Femenino" required>
+                                <label class="form-check-label" for="femenino">
+                                    Femenino
+                                </label>
+                            </div>
+                            <div class="invalid-feedback">
+                                Por favor, seleccione su género.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 2: Información del Evento -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h3>Información del Evento</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Fecha del evento -->
+                    <div class="form-group mb-3">
+                        <label for="fecha_evento" class="form-label">Fecha del evento</label>
+                        <input type="date" class="form-control" id="fecha_evento" name="fecha_evento" required>
+                        <div class="invalid-feedback">
+                            Por favor, seleccione la fecha del evento.
+                        </div>
+                    </div>
+
+                    <!-- Tipo de entrada -->
+                    <div class="form-group mb-3">
+                        <label for="tipo_entrada" class="form-label">Tipo de entrada</label>
+                        <select class="form-control" id="tipo_entrada" name="tipo_entrada" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="General">General</option>
+                            <option value="VIP">VIP</option>
+                            <option value="Estudiante">Estudiante</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Por favor, seleccione el tipo de entrada.
+                        </div>
+                    </div>
+
+                    <!-- Preferencias de comida -->
+                    <div class="form-group mb-3">
+                        <label class="form-label">Preferencias de comida</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="preferencias_comida[]" value="Vegetariano" id="vegetariano">
+                            <label class="form-check-label" for="vegetariano">
+                                Vegetariano
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="preferencias_comida[]" value="Vegano" id="vegano">
+                            <label class="form-check-label" for="vegano">
+                                Vegano
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="preferencias_comida[]" value="Sin gluten" id="sin_gluten">
+                            <label class="form-check-label" for="sin_gluten">
+                                Sin gluten
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="preferencias_comida[]" value="Sin preferencias" id="sin_preferencias">
+                            <label class="form-check-label" for="sin_preferencias">
+                                Sin preferencias
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 3: Información de Acceso -->
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h3>Información de Acceso</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Nombre de usuario -->
+                    <div class="form-group mb-3">
+                        <label for="nombre_usuario" class="form-label">Nombre de usuario</label>
+                        <input type="text" class="form-control" id="nombre_usuario" name="nombre_usuario" required>
+                        <div class="invalid-feedback">
+                            Por favor, ingrese un nombre de usuario.
+                        </div>
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="form-group mb-3">
+                        <label for="contrasena" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="contrasena" name="contrasena" required>
+                        <div class="invalid-feedback">
+                            Por favor, ingrese una contraseña.
+                        </div>
+                    </div>
+
+                    <!-- Confirmación de contraseña -->
+                    <div class="form-group mb-3">
+                        <label for="confirmar_contrasena" class="form-label">Confirmación de contraseña</label>
+                        <input type="password" class="form-control" id="confirmar_contrasena" name="confirmar_contrasena" required>
+                        <div class="invalid-feedback">
+                            Por favor, confirme su contraseña.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 4: Preferencias de Contacto -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h3>Preferencias de Contacto</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Notificaciones por correo -->
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="notificaciones_email" value="Si" id="notificaciones">
+                        <label class="form-check-label" for="notificaciones">
+                            ¿Desea recibir notificaciones por correo electrónico?
+                        </label>
+                    </div>
+
+                    <!-- Términos y condiciones -->
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="terminos" value="Aceptado" id="terminos" required>
+                        <label class="form-check-label" for="terminos">
+                            ¿Acepta los términos y condiciones?
+                        </label>
+                        <div class="invalid-feedback">
+                            Debe aceptar los términos y condiciones para continuar.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 5: Encuesta Adicional -->
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h3>Encuesta Adicional</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Calificación de eventos anteriores -->
+                    <div class="form-group mb-3">
+                        <label for="calificacion" class="form-label">Calificación de eventos anteriores (1-10)</label>
+                        <input type="range" class="form-range" min="1" max="10" step="1" id="calificacion" name="calificacion" value="5">
+                        <div class="text-center">
+                            <span id="valor_calificacion">5</span>
+                        </div>
+                    </div>
+
+                    <!-- Comentarios adicionales -->
+                    <div class="form-group mb-3">
+                        <label for="comentarios" class="form-label">Comentarios adicionales</label>
+                        <textarea class="form-control" id="comentarios" name="comentarios" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 6: Adjuntar archivo -->
+            <div class="card mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h3>Adjuntar Archivo</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group mb-3">
+                        <label for="archivo" class="form-label">Seleccione un archivo</label>
+                        <input type="file" class="form-control" id="archivo" name="archivo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de envío -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-lg">Enviar Registro</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para mostrar el valor del range -->
+    <script>
+        // Actualizar el valor mostrado del deslizador
+        const rangeInput = document.getElementById('calificacion');
+        const rangeValue = document.getElementById('valor_calificacion');
+        
+        rangeInput.addEventListener('input', function() {
+            rangeValue.textContent = this.value;
+        });
+
+        // Validación del formulario con Bootstrap
+        (function() {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+</body>
+</html>
